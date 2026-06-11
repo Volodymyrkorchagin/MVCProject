@@ -1,0 +1,82 @@
+﻿@model IEnumerable<MyFinalMVCProject.Models.Supplier>
+
+<div class="container mt-4">
+
+	<h2>
+		<i class="bi bi-truck"></i> Suppliers
+	</h2>
+
+	@if(User.IsInRole("Admin"))
+	{
+		<a asp-action="AddSupplier" class="btn btn-success mb-3">
+
+			<i class="bi bi-plus-circle"></i> Add Supplier
+
+		</a>
+	}
+
+	<table class="table table-striped">
+
+		<thead class="table-dark">
+			<tr>
+
+				<th>Name</th>
+				<th>City</th>
+				<th>Email</th>
+				@if(User.IsInRole("Admin"))
+				{
+					<th>Actions</th>
+				}
+
+			</tr>
+		</thead>
+
+		<tbody>
+
+			@foreach (var item in Model)
+			{
+
+				<tr>
+
+					<td>@item.Name</td>
+					<td>@item.City</td>
+					<td>@item.Email</td>
+
+					@if(User.IsInRole("Admin"))
+					{
+						<td>
+
+							<a asp-action="UpdateSupplier"
+							   asp-route-id="@item.Id"
+							   class="btn btn-warning btn-sm">
+
+								<i class="bi bi-pencil"></i>
+
+							</a>
+
+							<form asp-action="DeleteSupplier"
+								  method="post"
+								  style="display:inline;">
+
+								<input type="hidden" name="id" value="@item.Id" />
+
+								<button class="btn btn-danger btn-sm">
+
+									<i class="bi bi-trash"></i>
+
+								</button>
+
+							</form>
+
+						</td>
+					}
+
+				</tr>
+
+			}
+
+		</tbody>
+
+	</table>
+
+</div>
